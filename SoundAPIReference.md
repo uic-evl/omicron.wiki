@@ -2,8 +2,6 @@
 
 <p>**Last revision:** ver. 1.2 - 4 April 2013</p>
 
-<wiki:toc max_depth="2" />
-
 # SoundAPI reference
 
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to a Supercollider server developed by JD Pirtle.
