@@ -23,7 +23,7 @@ Provides basic management of the sound server and sound objects. Uses the Ultra 
 
 
 Method(s)| Description| Associated OSC Messages
-|---|---|
+|---|---|---|
 `connectToServer(IP, port)`| Connects to a sound server at the specified IP address and port.| 
 `startSoundServer()`| Starts the sound server and loads the default synthdefs.| /startServer /loadSynth /loadStereoSynth
 `stopSoundServer()`| Shuts down the sound server.| /killServer
@@ -40,7 +40,7 @@ The sound environment class provides a set of default sound parameters used for 
 
 
 Method(s)| Description| Associated OSC Messages
-|---|---|
+|---|---|---|
 **Environment Management**| | 
 `stopAllSounds()`| Stops any currently playing sounds in the current sound environment| /freeNode (nodeID)
 `cleanupAllSounds()`| Unloads all sounds in the current sound environment.| /freeBuf (bufferID)
@@ -67,7 +67,7 @@ A sound object storing the bufferID, filepath to the sound, and the default soun
 
 
 Method(s)| Description| Associated OSC Messages
-|---|---|
+|---|---|---|
 `loadFromFile(path)`| Loads a sound file withe the given path.| /loadBuffer (bufferID,path)
 `getRoomSize()`, `setRoomSize(value)`| Gets and sets the default reverb room size for this sound as a normalized float (0.0-1.0)| 
 `getWetness()`, `setWetness(value)`| Gets and sets the default reverb wetness/dryness for this sound as a normalized float (0.0-1.0)| 
@@ -170,7 +170,7 @@ A sound instance object storing the associated sound object, instanceID, and sou
 
 
 Method(s)| Description| Associated OSC Messages
-|---|---|
+|---|---|---|
 **Playback**| | 
 `play()`| Plays a sound with the default sound parameters.| /play (instanceID, bufferID, volume, xPos, yPos, zPos, listenerX, listenerY, listenerZ, width, mix, reverb, loop)
 `playStereo()`| Plays a stereo sound with the default sound parameters.| /playStereo (instanceID, bufferID, volume, loop)
