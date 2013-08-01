@@ -1,5 +1,3 @@
-## DirectInputService
-
 - **Deprecated**
 This has been replaced by XInputService.
 Uses the Microsoft DirectInput component of the DirectX API to access game controllers. Supports Xbox 360 controllers using the USB Xbox360 Wireless Receiver for Windows and PlayStation 3 Sixaxis, Move, and Navigation Controllers via bluetooth and MotioninJoy.
