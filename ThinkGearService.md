@@ -1,5 +1,3 @@
-## ThinkGearService
-
 Uses the ThinkGear NeuroSky API to access MindWave EEG data.
 
 ### Generated events
