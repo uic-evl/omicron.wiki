@@ -10,6 +10,7 @@ This place lists all the event services shipped with omicron, together with thei
 
  - `[[BasicPortholeService]]` interface for tablets running the Porthole application
  - `[[NaturalPointService]]` NaturalPoint motion capture support
+ - `[[NetService]]' connects to omicron input servers to receive remote events
  - `[[OpenNIService]]` OpenNI support
  - `[[OptiTrackService]]` OptiTrack camera support
  - `[[PQService]]` PQLabs multi-touch point and gesture support
