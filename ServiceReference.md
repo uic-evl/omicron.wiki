@@ -10,7 +10,6 @@ This place lists all the event services shipped with omicron, together with thei
 
  - `[[BasicPortholeService]]` interface for tablets running the Porthole application
  - `[[NaturalPointService]]` NaturalPoint motion capture support
- - `[[NetService]]` connects to omicron input servers to receive remote events
  - `[[OpenNIService]]` OpenNI support
  - `[[OptiTrackService]]` OptiTrack camera support
  - `[[PQService]]` PQLabs multi-touch point and gesture support
@@ -24,6 +23,7 @@ This place lists all the event services shipped with omicron, together with thei
 **Utility Services**
 
  - `[[HeartbeatService]]` generates periodic events for testing and as a skeleton for new event services
+ - `[[NetService]]` connects to omicron input servers to receive remote events
  - `[[TCPServer]]` server for listening for incoming TCP connections. Base class for other TCP enabled services
  - `[[VRPNDevice]]` VRPN server for converting Omicron controller events to VRPN Gamepad data
 
