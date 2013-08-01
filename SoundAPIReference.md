@@ -1,7 +1,5 @@
 <p>**Last revision:** ver. 1.2 - 4 April 2013</p>
 
-# SoundAPI reference
-
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to a Supercollider server developed by JD Pirtle.
 
 The coordinate system used by the sound api is the same as the tracker: origin on the floor at the center of CAVE2, Y-up. Positions are stored as vector3 floats in meters. Orientations in quaternions.
