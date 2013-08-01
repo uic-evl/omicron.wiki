@@ -55,7 +55,7 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 
 ## CMake options
 
-This section is a quick guide to some build options offered in cmake.
+This section is a quick guide to some build options offered in cmake. See [Input service reference] (ServiceReference) for a description of each service.
 
 * `OMICRON_USE_DIRECTINPUT`: Enable to build DirectInput/XInput support for Microsoft Windows based controllers.
 * `OMICRON_USE_KINECT_FOR_WINDOWS`: Enable Kinect for Windows SDK v1.7 support.
