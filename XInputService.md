@@ -6,7 +6,7 @@ Uses the Microsoft XInput API to access game controllers. Supports Xbox 360 cont
 - **Event types:** `Update`, `Down`, `Up`
 - **Event data fields:** flags for digital buttons and extra data (float array) for analog inputs
  
-#### Common Analog Fields =
+#### Common Analog Fields
 
 These fields are the same for Xbox 360 and PS3 controllers. These floats are normalized (0.0 to 1.0) or (-1.0 to 0.0) depending which axis the data corresponds to.
 The PS3 Navigation controller uses the left analog stick and left analog trigger.
