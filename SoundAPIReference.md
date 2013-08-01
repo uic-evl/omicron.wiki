@@ -1,5 +1,3 @@
-# SoundAPI reference
-
 <p>**Last revision:** ver. 1.2 - 4 April 2013</p>
 
 # SoundAPI reference
