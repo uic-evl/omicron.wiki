@@ -1,5 +1,3 @@
-# BasicPortholeService
-
 **main class:** [omicron::BasicPortholeService](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_basic_porthole_service.html)
 Interfaces omicron with tablets running the Porthole application. Porthole is a prototype application for controlling VR application through tablet devices. This service is reimplemented in omegalib to offer advanced functionality like picture streaming and dynamic GUI generation.
 
