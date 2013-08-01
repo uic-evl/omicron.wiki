@@ -1,5 +1,3 @@
-## VRPNDevice
-
 This creates a VRPN server to stream controller events as a VRPN Input Gamepad. This is currently part of the oinputserver application and not yet an independent service.
 This is exclusively used to send controller/wand events to CalVR.
 
