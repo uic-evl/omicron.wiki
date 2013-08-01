@@ -1,5 +1,3 @@
-## HeartbeatService
-
 A simple service that generates periodic events. Used to test connections and as a skeleton for implementation of new event services.
 
 ### Generated events
