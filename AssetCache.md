@@ -1,5 +1,3 @@
-# Using The Asset Cache Manager
-
 <p>**Last revision:** ver. 2.0 - 13 May 2013</p>
 
 # Using The Asset Cache Manager
