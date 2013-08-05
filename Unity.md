@@ -1,5 +1,9 @@
 # Using Unity with OInputServer.
 
+**Last revision:** ver. 1.0 - 28 June 2012
+
+**NOTE: This page is outdated and scheduled for revision**
+
 # Tutorial 8 - Using Unity
 
 <wiki:toc max_depth="4"/>
