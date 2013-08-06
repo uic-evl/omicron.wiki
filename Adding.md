@@ -1,4 +1,4 @@
-<p>**Last revision:** ver. 2.0 - 13 May 2013</p>
+> **Last revision:** ver. 2.0 - 13 May 2013
 
 # Adding omicron to your application: omicronConnector
 
@@ -28,7 +28,7 @@ The following is an example of code using omicronConnector:
 	}
 ```
 
-All you need to do is instantiate a copy of the `OmicronConnectorClient` template, passing it a class with an `onEvent` method as a template argument. After connecting and running a polling loop, the `onEvent` method will be called for each event received from the input server.
+All you need to do is instantiate a copy of the `OmicronConnectorClient` class, passing it an object implementing the `IOmicronConnectorClientListener` interface. After connecting and running a polling loop, the `onEvent` method will be called for each event received from the input server.
 
 ## Adding omicron to your application: direct integration
 
