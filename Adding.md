@@ -1,7 +1,5 @@
 > **Last revision:** ver. 2.0 - 13 May 2013
 
-# Adding omicron to your application: omicronConnector
-
 if you want to use omicron-supported input devices in the easiest way possible, the following is the best solution:
 - You run the omicron input server executable (`oinputserver`) locally or on the machine where the input devices are physically attached
 - you add the `omicronConnector` header file to your c++ application
