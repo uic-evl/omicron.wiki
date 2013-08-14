@@ -85,26 +85,15 @@ Sound setup outside of Omegalib:
 	{
 		soundManager = new SoundManager("supercolliderIP",57120);
 
-		// Note: If the sound server has just been started, it may take 
-		// 5-10 seconds to initialize before you can start loading sounds
-		timeb tb;
-		ftime( &tb );
-		int curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
-		int lastSoundServerCheck = curTime;
-		int soundServerCheckDelay = 5000;
+		soundManager->startSoundServer();
 
+		// Note: If the sound server has just been started, it may take 
+		// up to 5 seconds to initialize before you can start loading sounds
+
+		// isSoundServerRunning() will return true when the server is ready
 		while( !soundManager->isSoundServerRunning() )
 		{
-			timeb tb;
-			ftime( &tb );
-			curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
-			int timeSinceLastCheck = curTime-lastSoundServerCheck;
-
-			soundManager->startSoundServer();
-			if( timeSinceLastCheck > soundServerCheckDelay )
-			{
-				break;
-			}
+			// Add a timeout here? Omegalib will timeout and disable sound if it takes too long
 		}
 
 		env = soundManager->getSoundEnvironment();
