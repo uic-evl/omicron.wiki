@@ -1,4 +1,4 @@
-<p>**Last revision:** ver. 1.2 - 4 April 2013</p>
+<p>**Last revision:** ver. 1.3 - 14 August 2013</p>
 
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to the [CAVE2 Audio Server](https://github.com/jd-pirtle/cave2-audio-server) developed by JD Pirtle.
 
@@ -63,8 +63,10 @@ A sound object storing the bufferID, filepath to the sound, and the default soun
 Method(s)| Description| Associated OSC Messages
 |---|---|---|
 `loadFromFile(path)`| Loads a sound file withe the given path.| /loadBuffer (bufferID,path)
-`getRoomSize()`, `setRoomSize(value)`| Gets and sets the default reverb room size for this sound as a normalized float (0.0-1.0)| 
-`getWetness()`, `setWetness(value)`| Gets and sets the default reverb wetness/dryness for this sound as a normalized float (0.0-1.0)| 
+`getDefaultRoomSize()`, `setDefaultRoomSize(value)`| Gets and sets the default reverb room size for this sound as a normalized float (0.0-1.0)| 
+`getDefaultWetness()`, `setDefaultWetness(value)`| Gets and sets the default reverb wetness/dryness for this sound as a normalized float (0.0-1.0)| 
+`getDefaultWidth()`, `setDefaultWidth(value)`| Gets and sets the default speaker width for this sound (1-20)| 
+`getDefaultPitch()`, `setDefaultPitch(value)`| Gets and sets the default pitch for this sound (1.0 normal, 2.0 one octave up, 0.5 one octave down, -1 backwards)| 
 `resetToEnvironmentParameters()`| Resets this sound objects environment parameters (room size and reverb) to the environment settings| 
 `isUsingEnvironmentParameters()`| Returns false if the environment paremeters for this sound was manually changed using setRoomSize() or setWetness()| 
 
@@ -161,18 +163,20 @@ Sound setup using Omegalib in Python:
 
 A sound instance object storing the associated sound object, instanceID, and sound parameters (volume, mix, reverb, etc.). These correspond to Supercollider nodes.
 
+play() is used for mono .wav files that is localized in the virtual space. playStereo() is intended for stereo .wav files that will be played on four speakers in the front of CAVE2 (2-channel left/right setup).
+
 ### Methods
 
 
 Method(s)| Description| Associated OSC Messages
 |---|---|---|
 **Playback**| | 
-`play()`| Plays a sound with the default sound parameters.| /play (instanceID, bufferID, volume, xPos, yPos, zPos, listenerX, listenerY, listenerZ, width, mix, reverb, loop)
-`playStereo()`| Plays a stereo sound with the default sound parameters.| /playStereo (instanceID, bufferID, volume, loop)
-`play(pos,volume,width,wetness,roomSize,loop)`| Plays a sound with the specified sound parameters. Position is in navigated/world space (meters, Y up).| /play (instanceID, bufferID, volume, xPos, yPos, zPos, listenerX, listenerY, listenerZ, width, mix, reverb, loop)
-`playStereo(volume,loop)`| Plays a stereo sound with the specified sound parameters.| /play (instanceID, bufferID, volume, loop)
+`play()`| Plays a sound with the default sound parameters.| /play (instanceID, bufferID, volume, xPos, yPos, zPos, listenerX, listenerY, listenerZ, width, mix, reverb, loop, pitch, playToTrigger, playToPositionTrigger, framePosition)
+`playStereo()`| Plays a stereo sound with the default sound parameters.| /playStereo (instanceID, bufferID, volume, loop, pitch, playToTrigger, playToPositionTrigger, framePosition)
+`play(pos,volume,width,wetness,roomSize,loop)`| Plays a sound with the specified sound parameters. Position is in navigated/world space (meters, Y up).| /play (instanceID, bufferID, volume, xPos, yPos, zPos, listenerX, listenerY, listenerZ, width, mix, reverb, loop, pitch, playToTrigger, playToPositionTrigger, framePosition)
+`playStereo(volume,loop)`| Plays a stereo sound with the specified sound parameters.| /play (instanceID, bufferID, volume, loop, pitch, playToTrigger, playToPositionTrigger, framePosition)
 `stop()`| Stops the sound from playing.| /freeNode (instanceID)
-`fade(targetVolume, duration)`| Fades the sound instance from it's current volume to the target volume over the specified duration in seconds| /setVolEnv (instanceID, targetVolume, envelopeDuration)
+`fade(targetVolume, duration)`| Fades the sound instance from it's current volume to the target volume over the specified duration in seconds| /setVolEnv (instanceID, targetVolume, envelopeDuration) /setSterVolEnv(instanceID, targetVolume, envelopeDuration)
 **Parameters**| | 
 `getLoop()` `setLoop(loop)`| Gets and sets the looping flag.
 `getPosition()`, `setPosition(pos)`| Gets and sets the position of the sound in navigated/world space (meters, Y up). This function will convert world position to local tracker/speaker position based on the SoundEnvironment's listenerPosition.| /setObjectLoc (instanceID, xPos, yPos, zPos)
@@ -182,6 +186,9 @@ Method(s)| Description| Associated OSC Messages
 `isEnvironmentSound()`, `setEnvironmentSound(bool)`| Gets and sets the environment flag (play on all 20 speakers) of the sound.| 
 `getWetness()`, `setWetness(wetness)`| Gets and sets the wetness/dryness (0.0-1.0) of the sound instance.| /setReverb (nodeID, wetness, roomSize)
 `getRoomSize()`, `setRoomSize(roomSize)`| Gets and sets the reverb/room size (0.0-1.0) of the sound instance.| /setReverb (nodeID, wetness, roomSize)
+**Upcoming Features**| | 
+`getPitch()`, `setPitch(pitch)`| Gets and sets the pitch of the sound instance (1.0 normal, 2.0 one octave up, 0.5 one octave down, -1 backwards).| /setMonoRate(nodeID, pitch) /setStereoRate(nodeID, pitch)
+`setCurrentFrame(frameNo)`| Sets the current frame position of the sound instance.| /setMonoFrame(nodeID, pitch) /setStereoFrame(nodeID, pitch)
 
 C++ Example:
 ```python
