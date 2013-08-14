@@ -25,6 +25,7 @@ Method(s)| Description| Associated OSC Messages
 `sendOSCMessage(Message)`| Sends an OSC message to the server.| 
 `showDebugInfo(bool)`| Toggles console display of all debugging messages.| 
 `isDebugEnabled()`| Returns whether displaying debugging information to the console has been enabled.| 
+`getServerVolume()`, `setServerVolume(value)`| Gets and sets the global sound server volume (-30 to 8, CAVE2 Omicron default is -16).| /serverVol (value) | 
 -------------------------------------------------------------------------------
 ## `class SoundEnvironment`
 
@@ -83,15 +84,37 @@ Sound setup outside of Omegalib:
 	SoundTest()
 	{
 		soundManager = new SoundManager("supercolliderIP",57120);
-		soundManager->startSoundServer();
+
+		// Note: If the sound server has just been started, it may take 
+		// 5-10 seconds to initialize before you can start loading sounds
+		timeb tb;
+		ftime( &tb );
+		int curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
+		int lastSoundServerCheck = curTime;
+		int soundServerCheckDelay = 5000;
+
+		while( !soundManager->isSoundServerRunning() )
+		{
+			timeb tb;
+			ftime( &tb );
+			curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
+			int timeSinceLastCheck = curTime-lastSoundServerCheck;
+
+			soundManager->startSoundServer();
+			if( timeSinceLastCheck > soundServerCheckDelay )
+			{
+				break;
+			}
+		}
+
 		env = soundManager->getSoundEnvironment();
 		
 		// If this is not set, you will have to set an absolute path below
 		// Note: The CAVE2 Audio Server assumes sound are in '/Users/demo/sounds/'
 		env->setAssetDirectory("myApp");
 		
-		// This effectively looks for '/Users/demo/sounds/myApp/menu_select.wav'
-		sound = env->loadSoundFromFile("beep", "menu_select.wav");
+		// This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
+		sound = env->loadSoundFromFile("beep", "beep.wav");
 		
 		// This effectively looks for '/Users/demo/sounds/myApp/music/filmic.wav'
 		music = env->loadSoundFromFile("music", "/music/bgmusic.wav");
@@ -140,8 +163,17 @@ Sound setup using Omegalib in C++:
 		// All sound files should be in .wav format
 		// For positional sounds, file should be mono.
 		// Rest of important sound code is in handleEvent()
-		sound = env->loadSoundFromFile("beep", "/menu_sounds/menu_select.wav");
+		sound = env->loadSoundFromFile("beep", "beep.wav");
 		music = env->loadSoundFromFile("music", "/music/bgmusic.wav");
+
+		// Omegalib has a set of default menu sounds which play on menu opening, closing, selecting, and scrolling.
+		// These can be replace with custom sounds by using a specific name for the first parameter in loadSoundFromFile():
+		env->loadSoundFromFile("showMenuSound", "/my_menu/show.wav");
+		env->loadSoundFromFile("hideMenuSound", "/my_menu/hide.wav");
+		env->loadSoundFromFile("selectMenuSound", "/my_menu/select.wav");
+		env->loadSoundFromFile("scrollMenuSound", "/my_menu/scroll.wav");
+
+		// These can also be changed for all Omegalib applications in the configuration file.
 	}
 ```
 
@@ -153,8 +185,14 @@ Sound setup using Omegalib in Python:
 	env.setAssetDirectory("myApp");
 
 	# Just using s_ to denote a sound object verses a sound instance (si_)
-	s_sound = env.loadSoundFromFile("beep", "/menu_sounds/menu_select.wav");
+	s_sound = env.loadSoundFromFile("beep", "beep.wav");
 	s_music = env.loadSoundFromFile("music", "/music/bgmusic.wav");
+
+	# Custom Omegalib menu sounds
+	env.loadSoundFromFile("showMenuSound", "/my_menu/show.wav");
+	env.loadSoundFromFile("hideMenuSound", "/my_menu/hide.wav");
+	env.loadSoundFromFile("selectMenuSound", "/my_menu/select.wav");
+	env.loadSoundFromFile("scrollMenuSound", "/my_menu/scroll.wav");
 ```
 
 
@@ -233,7 +271,7 @@ Python Example:
 	# playStereo() is for ambient music and plays in a fixed left/right channel configuration
 	si_music = SoundInstance(s_music)
 	
-	si_music.setVolume(2.0)
+	si_music.setVolume(0.5)
 	si_music.setLoop(True)
 	si_music.playStereo()
 	
@@ -256,6 +294,6 @@ Python Example:
 				
 				si_sound.play()
 				
-	# Register our evern function with Omegalib
+	# Register our event function with Omegalib
 	setEventFunction(onEvent)
 ```
