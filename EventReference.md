@@ -59,7 +59,7 @@ Controller services generate data from gamepads and similar devices. Events use 
 
 ### UI Services
 
-Ui Services generate events linked to graphical user interfaces. The structure of events is defined more loosely than for the previous services. Button clicks usually generate `Down` events. Sliders and text boxes should generate `ValueChange` events, with the new value stored in the extra data section of the event. The source id should correspond to the unique identifier of the gui widget.
+UI Services generate events linked to graphical user interfaces. The structure of events is defined more loosely than for the previous services. Button clicks usually generate `Down` events. Sliders and text boxes should generate `ValueChange` events, with the new value stored in the extra data section of the event. The source id should correspond to the unique identifier of the gui widget.
 - **Examples**: [[BasicPortholeService]], the gui system in omegalib
 
 ### Generic Services
@@ -68,6 +68,9 @@ Catch-all service category.
 - **Examples**: [[HeartbeatService]]
 
 ### Brain Services
+
+Brain service generates events from electroencephalography (EEG) devices. The events have an array of float values corresponding to the state of the device and brain wave values such as delta and alpha waves.
+- **Examples**: [[ThinkGearService]]
 
 ### Wand Services
 
