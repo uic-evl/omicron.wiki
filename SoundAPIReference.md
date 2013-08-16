@@ -1,11 +1,11 @@
-<p>**Last revision:** ver. 1.3 - 14 August 2013</p>
+> **Last revision:** ver. 1.3 - 14 August 2013</p>
 
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to the [CAVE2 Audio Server](https://github.com/jd-pirtle/cave2-audio-server) developed by JD Pirtle.
 
 The coordinate system used by the sound api is the same as the tracker: origin on the floor at the center of CAVE2, Y-up. Positions are stored as vector3 floats in meters. Orientations in quaternions.
 
 <p align="middle"><img src="https://raw.github.com/febret/omicron/master/docs/CAVE2CoordinateSystem.png" width="500"/></p><p align="middle">
-*^The CAVE2 Tracking/Speaker Coordinate System.^*
+The CAVE2 Tracking/Speaker Coordinate System
 </p>
 
 -------------------------------------------------------------------------------
@@ -100,6 +100,7 @@ Sound setup outside of Omegalib:
 		
 		// If this is not set, you will have to set an absolute path below
 		// Note: The CAVE2 Audio Server assumes sound are in '/Users/demo/sounds/'
+		// and will append that file path to any additional paths
 		env->setAssetDirectory("myApp");
 		
 		// This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
@@ -147,12 +148,19 @@ Sound setup using Omegalib in C++:
 		// Sound server IP and ports set by OmegaLib configuration file.
 		
 		env = getEngine()->getSoundEnvironment();
+
+		// If this is not set, you will have to set an absolute path below
+		// Note: The CAVE2 Audio Server assumes sound are in '/Users/demo/sounds/'
+		// and will append that file path to any additional paths
 		env->setAssetDirectory("myApp");
 		
 		// All sound files should be in .wav format
 		// For positional sounds, file should be mono.
 		// Rest of important sound code is in handleEvent()
+
+		// This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
 		sound = env->loadSoundFromFile("beep", "beep.wav");
+
 		music = env->loadSoundFromFile("music", "/music/bgmusic.wav");
 
 		// Omegalib has a set of default menu sounds which play on menu opening, closing, selecting, and scrolling.
@@ -171,10 +179,16 @@ Sound setup using Omegalib in Python:
 ```python
 	env = getSoundEnvironment()
 
+	# If this is not set, you will have to set an absolute path below
+	# Note: The CAVE2 Audio Server assumes sound are in '/Users/demo/sounds/'
+	# and will append that file path to any additional paths
 	env.setAssetDirectory("myApp");
 
-	# Just using s_ to denote a sound object verses a sound instance (si_)
+	# Using s_ to denote a sound object verses a sound instance (si_)
+	# This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
 	s_sound = env.loadSoundFromFile("beep", "beep.wav");
+
+	# This effectively looks for '/Users/demo/sounds/myApp/music/bgmusic.wav'
 	s_music = env.loadSoundFromFile("music", "/music/bgmusic.wav");
 
 	# Custom Omegalib menu sounds
