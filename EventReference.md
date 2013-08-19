@@ -12,7 +12,6 @@ Inside omicron, event data is stored in the [omicronConnector::EventData structu
 In this guide we explain the meaning of fields inside the event types: this information should be helpful regardless of your choice of using `Event` or `EventData`.
 
 ## Event Data Fields
-
 The following fields make up an event:
 - `timestamp (unsigned int)`: this is the event timestamp in milliseconds using the standard unix time [see ftime](http://linux.die.net/man/3/ftime)
 - `serviceType (enum)`: this is a value from the [omicron::EventBase::ServiceType](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event_base.html#ab1f3e0a5d901729bf93e3b5ff37a54be) enumeration. It is used to classify event services into a few general categories. The categories will be explained later on this page
@@ -31,6 +30,9 @@ The following fields make up an event:
 - `extraDataItems`: the number of 'items' stored in the extra data array. **NOTE** this is not the size in bytes of the data in the extra data array. For instance, if the extra data is storing two floating point values, `extraDataItems = 2`, the actual data size is `2 * sizeof(float) = 8 bytes`.
 - `extraDataMask (unsigned int)`: a generic 32bit field used to specify flags about extra data items. For instance, it can be used to mark valid/invalid entries in the extra data array, but it's specific meaning is up to the service developers.
  
+### Example: PS3 Move Controller Button Mapping
+<p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
+
 -------------------------------------------------------------------------------
 ## Service Types
 
