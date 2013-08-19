@@ -53,6 +53,8 @@ The following button flags correspond to Xbox360 controller buttons.
 - `ExtraDataFloat 4`: Right Analog Trigger (RT) (-1.0 to 0.0)
  
 ### Configuration parameters
-
 - `updateInterval (float)`: the delay time in seconds between polling for new data (default: 0.01)
 - `checkControllerInterval (float)`: the delay time in seconds between checking for new controllers (default: 2.0)
+
+### Example: PS3 Move Controller Button Mapping
+<p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
