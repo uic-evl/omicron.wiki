@@ -1,8 +1,8 @@
-> **Last revision:** ver. 1.3 - 14 August 2013</p>
+> **Last revision:** ver. 4.2.2 - 13 September 2013</p>
 
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to the [CAVE2 Audio Server](https://github.com/jd-pirtle/cave2-audio-server) developed by JD Pirtle.
 
-The coordinate system used by the sound api is the same as the tracker: origin on the floor at the center of CAVE2, Y-up. Positions are stored as vector3 floats in meters. Orientations in quaternions.
+The coordinate system used by the sound API is the same as the tracker: origin on the floor at the center of CAVE2, Y-up. Positions are stored as vector3 floats in meters. Orientations in quaternions.
 
 <p align="middle"><img src="https://raw.github.com/febret/omicron/master/docs/CAVE2CoordinateSystem.png" width="500"/></p><p align="middle">
 The CAVE2 Tracking/Speaker Coordinate System
@@ -52,6 +52,7 @@ Method(s)| Description| Associated OSC Messages
 `getUserOrientation()`, `setUserOrientation(orientation)`| Gets and sets the user orientation. This corresponds to tracked user's head orientation in tracker space (Quaternion).| 
 `worldToLocalPosition(position)`| Convert a position from virtual space to local tracker/speaker space based on the listener's current orientation and position. **SoundInstance uses this automatically unless setLocalPosition() is used instead of setPosition()**| 
 `localtoWorldPosition(position)`| Convert a position from local tracker/speaker to virtual space space based on the listener's current orientation and position.| 
+`isForceCacheOverwriteEnabled()`, `setForceCacheOverwrite(value)`| Gets and sets if loaded sounds should overwrite existing files on the sound server.| | 
 
 -------------------------------------------------------------------------------
 ## `class Sound`
@@ -227,7 +228,6 @@ Method(s)| Description| Associated OSC Messages
 `isEnvironmentSound()`, `setEnvironmentSound(bool)`| Gets and sets the environment flag (play on all 20 speakers) of the sound.| 
 `getWetness()`, `setWetness(wetness)`| Gets and sets the wetness/dryness (0.0-1.0) of the sound instance.| /setReverb (nodeID, wetness, roomSize)
 `getRoomSize()`, `setRoomSize(roomSize)`| Gets and sets the reverb/room size (0.0-1.0) of the sound instance.| /setReverb (nodeID, wetness, roomSize)
-**Upcoming Features**| | 
 `getPitch()`, `setPitch(pitch)`| Gets and sets the pitch of the sound instance (1.0 normal, 2.0 one octave up, 0.5 one octave down, -1 backwards).| /setMonoRate(nodeID, pitch) /setStereoRate(nodeID, pitch)
 `setCurrentFrame(frameNo)`| Sets the current frame position of the sound instance.| /setMonoFrame(nodeID, pitch) /setStereoFrame(nodeID, pitch)
 
