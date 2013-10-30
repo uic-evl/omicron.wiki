@@ -19,7 +19,8 @@ The PS3 Navigation controller uses the left analog stick and left analog trigger
 - `ExtraDataFloat 1`: Left Analog Stick (-up, +down)
 - `ExtraDataFloat 2`: Right Analog Stick (-left, +right)
 - `ExtraDataFloat 3`: Right Analog Stick (-up, +down)
-- `ExtraDataFloat 4`: Analog Trigger (+left, -right)
+- `ExtraDataFloat 4`: Left Analog Trigger (0.0 to 1.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (0.0 to 1.0)
 
 #### PS3 Controller Specific Fields
 
@@ -34,7 +35,8 @@ The following button flags correspond to PS3 controller buttons. Some controller
 - `Special Button 1`: Not Currently Assigned
 - `Special Button 2`: Not Currently Assigned
 - `Special Button 3`: Not Currently Assigned
-- `ExtraDataFloat 4`: Left Analog Trigger (L2) (+left, -right)
+- `ExtraDataFloat 4`: Left Analog Trigger (L2) (0.0 to 1.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (R2) (0.0 to 1.0)
 
 #### Xbox360 Controller Specific Fields
 
@@ -50,7 +52,7 @@ The following button flags correspond to Xbox360 controller buttons.
 - `Special Button 2`: Not Currently Assigned
 - `Special Button 3`: Not Currently Assigned
 - `ExtraDataFloat 4`: Left Analog Trigger (LT) (0.0 to 1.0)
-- `ExtraDataFloat 4`: Right Analog Trigger (RT) (-1.0 to 0.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (RT) (0.0 to 1.0)
  
 ### Configuration parameters
 - `updateInterval (float)`: the delay time in seconds between polling for new data (default: 0.01)
