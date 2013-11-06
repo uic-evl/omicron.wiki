@@ -1,0 +1,20 @@
+Accepts SAGE pointer [http://www.sagecommons.org/resources/sage-pointer-and-ui/](http://www.sagecommons.org/resources/sage-pointer-and-ui/) connections and generates Pointer events.
+
+### Generated events
+
+- **Service type:** Pointer
+- **Event type:** `Down`, `Move`, `Up`
+- **Event data fields:** position, flags for left, middle, or right events
+- `Position`: Pointer position as a Vector2
+- `Left`: Event flag for a left button click
+- `Middle`: Event flag for a middle button click
+- `Right`: Event flag for a right button click
+
+****
+
+- **Event type:** `Update`
+- **Event data fields:** pointer color, extra data (string) for pointer name
+- `Position`: Normalize RGB color encoded as a Vector3
+- `ExtraDataString 0`: Pointer name
+
+### Configuration parameters
