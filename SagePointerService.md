@@ -17,7 +17,7 @@ Accepts SAGE pointer [http://www.sagecommons.org/resources/sage-pointer-and-ui/]
 - **Event type:** `Update`
 - **Event data fields:** pointer color, extra data (string) for pointer name and IP address
 - `Position`: Normalize RGB color encoded as a Vector3
-- `ExtraDataString 0`: Pointer name followed by a space then the IP address of the client. Note: Spaces in the name are converted to '%'
+- `ExtraDataString`: Pointer name followed by a space then the IP address of the client. Note: Spaces in the name are converted to '%'
 
 ### Configuration parameters
 - `debug (bool)`: If true, enables debug console text showing pointer connection information
