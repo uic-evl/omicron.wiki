@@ -8,7 +8,6 @@ This place lists all the event services shipped with omicron, together with thei
 
 **Event Services**
 
- - `[[BasicPortholeService]]` interface for tablets running the Porthole application
  - `[[NaturalPointService]]` NaturalPoint motion capture support
  - `[[OpenNIService]]` OpenNI support
  - `[[OptiTrackService]]` OptiTrack camera support
