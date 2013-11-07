@@ -1,3 +1,5 @@
+**Last revision:** 6 November 2013
+
 Accepts SAGE pointer [http://www.sagecommons.org/resources/sage-pointer-and-ui/](http://www.sagecommons.org/resources/sage-pointer-and-ui/) connections and generates Pointer events.
 
 ### Generated events
