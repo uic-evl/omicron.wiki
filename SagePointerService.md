@@ -18,3 +18,5 @@ Accepts SAGE pointer [http://www.sagecommons.org/resources/sage-pointer-and-ui/]
 - `ExtraDataString 0`: Pointer name followed by a space then the IP address of the client
 
 ### Configuration parameters
+- `debug (bool)`: If true, enables debug console text showing pointer connection information
+- `forcedSourceId (int)`: Forces all pointers to have the specified ID.
