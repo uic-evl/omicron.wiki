@@ -10,8 +10,9 @@ Uses the PQLabs API to connect and receive touch data from a PQLabs server (Mult
 
 - `serverIP (string)`: the name or IP address of the PQLabs Multitouch Platform server (default: localhost)
 - `maxBlobSize (int)`: the largest pixel diameter of touches to be reported (default: 1000)
-- `screenX (int)`: the x resolution to expand normalized touch data. If 0, the resolution of the PQLabs server will be used. If 1, the data will be normalized (0.0 to 1.0). (default: 0)
-- `screenY (int)`: the y resolution to expand normalized touch data. If 0, the resolution of the PQLabs server will be used. If 1, the data will be normalized (0.0 to 1.0). (default: 0)
-- `screenOffsetX (int)`: the offset in pixels in the x direction. (default: 0)
-- `screenOffsetY (int)`: the offset in pixels in the y direction. (default: 0)
+- `rawDataResolution (Vector2i)`: set the raw touch data resolution. (default: screen resolution of PQLabs server)
+- `normalizeData (bool)`: Normalize the outgoing touch data. (default: true)
 - `useGestureManager (bool)`: toggle the Gesture Manager. (default: false)
+- `debug (bool)`: toggle debug console text. (default: false)
+- `debugRawPQInfo (bool)`: toggle debug console text specific to raw PQLabs touch point data. (default: false)
+- `showStreamSpeed(bool)`: toggle debug console text specific showing how many touch points per second are being received. (default: false)
