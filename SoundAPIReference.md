@@ -26,7 +26,7 @@ Method(s)| Description| Associated OSC Messages
 `showDebugInfo(bool)`| Toggles console display of all debugging messages.| 
 `isDebugEnabled()`| Returns whether displaying debugging information to the console has been enabled.| 
 `getServerVolume()`, `setServerVolume(value)`| Gets and sets the global sound server volume (-30 to 8, CAVE2 Omicron default is -16).| /serverVol (value) | 
-`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 500)|  | 
+`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 200)|  | 
 -------------------------------------------------------------------------------
 ## `class SoundEnvironment`
 
