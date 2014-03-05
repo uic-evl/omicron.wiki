@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.2.2 - 13 September 2013</p>
+> **Last revision:** ver. 5.3 - 5 March 2014</p>
 
 The Omicron Sound API allows CAVE2 developers a simple way to trigger, place, and update sounds in virtual space. The API sends simple Open Sound Control (OSC) messages to the [CAVE2 Audio Server](https://github.com/jd-pirtle/cave2-audio-server) developed by JD Pirtle.
 
@@ -26,6 +26,7 @@ Method(s)| Description| Associated OSC Messages
 `showDebugInfo(bool)`| Toggles console display of all debugging messages.| 
 `isDebugEnabled()`| Returns whether displaying debugging information to the console has been enabled.| 
 `getServerVolume()`, `setServerVolume(value)`| Gets and sets the global sound server volume (-30 to 8, CAVE2 Omicron default is -16).| /serverVol (value) | 
+`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 500)|  | 
 -------------------------------------------------------------------------------
 ## `class SoundEnvironment`
 
@@ -52,8 +53,9 @@ Method(s)| Description| Associated OSC Messages
 `getUserOrientation()`, `setUserOrientation(orientation)`| Gets and sets the user orientation. This corresponds to tracked user's head orientation in tracker space (Quaternion).| 
 `worldToLocalPosition(position)`| Convert a position from virtual space to local tracker/speaker space based on the listener's current orientation and position. **SoundInstance uses this automatically unless setLocalPosition() is used instead of setPosition()**| 
 `localtoWorldPosition(position)`| Convert a position from local tracker/speaker to virtual space space based on the listener's current orientation and position.| 
+`getVolumeScale()`, `setVolumeScale(volume)`| Gets and sets the normalized (0.0-1.0) volume scale multiplied to every sound instance associated with the environment.| /setVol (instanceID, volume)
 `isForceCacheOverwriteEnabled()`, `setForceCacheOverwrite(value)`| Gets and sets if loaded sounds should overwrite existing files on the sound server.| | 
-
+`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 500)|  | 
 -------------------------------------------------------------------------------
 ## `class Sound`
 
@@ -86,23 +88,48 @@ Sound setup outside of Omegalib:
 	{
 		soundManager = new SoundManager("supercolliderIP",57120);
 
+		// Delay for loadSoundFromFile()
+		// Necessary if creating a new SoundInstance immediatly after calling loadSoundFromFile()
+		// Default is 500, although may need to be adjusted depending on the sound server
+		soundManager->setSoundLoadWaitTime(500);
+
+		// Show additional debug info related to Omicron<->SuperCollider messages
+		//soundManager->showDebugInfo(true);
+
+		// Start the sound server (if not already started)
 		soundManager->startSoundServer();
+		
+		// Get default sound environment
+		env = soundManager->getSoundEnvironment();
 
-		// Note: If the sound server has just been started, it may take 
-		// up to 5 seconds to initialize before you can start loading sounds
+		
+		ofmsg("SoundTest: Checking if sound server is ready at %1% on port %2%... (Waiting for %3% seconds)", %soundServerIP %soundServerPort %(soundServerCheckDelay/1000));
 
-		// isSoundServerRunning() will return true when the server is ready
+		bool serverReady = true;
+		timeb tb;
+		ftime( &tb );
+		int curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
+		int lastSoundServerCheck = curTime;
+
 		while( !soundManager->isSoundServerRunning() )
 		{
-			// Add a timeout here? Omegalib will timeout and disable sound if it takes too long
+			timeb tb;
+			ftime( &tb );
+			curTime = tb.millitm + (tb.time & 0xfffff) * 1000;
+			int timeSinceLastCheck = curTime-lastSoundServerCheck;
+
+			if( timeSinceLastCheck > soundServerCheckDelay )
+			{
+				omsg("SoundTest: Failed to start sound server. Sound disabled.");
+				serverReady = false;
+				break;
+			}
 		}
 
-		env = soundManager->getSoundEnvironment();
-		
 		// If this is not set, you will have to set an absolute path below
 		// Note: The CAVE2 Audio Server assumes sound are in '/Users/demo/sounds/'
 		// and will append that file path to any additional paths
-		env->setAssetDirectory("myApp");
+		env->setAssetDirectory("myApp"); // Recommend using a project name
 		
 		// This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
 		sound = env->loadSoundFromFile("beep", "beep.wav");
@@ -230,6 +257,8 @@ Method(s)| Description| Associated OSC Messages
 `getRoomSize()`, `setRoomSize(roomSize)`| Gets and sets the reverb/room size (0.0-1.0) of the sound instance.| /setReverb (nodeID, wetness, roomSize)
 `getPitch()`, `setPitch(pitch)`| Gets and sets the pitch of the sound instance (1.0 normal, 2.0 one octave up, 0.5 one octave down, -1 backwards).| /setMonoRate(nodeID, pitch) /setStereoRate(nodeID, pitch)
 `setCurrentFrame(frameNo)`| Sets the current frame position of the sound instance.| /setMonoFrame(nodeID, pitch) /setStereoFrame(nodeID, pitch)
+`isPlaying()`| Return true if the sound server reports the instance is currently playing | 
+`isDone()`| Return true if the sound server reports the instance is done playing | 
 
 C++ Example:
 ```python
