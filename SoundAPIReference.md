@@ -26,7 +26,7 @@ Method(s)| Description| Associated OSC Messages
 `showDebugInfo(bool)`| Toggles console display of all debugging messages.| 
 `isDebugEnabled()`| Returns whether displaying debugging information to the console has been enabled.| 
 `getServerVolume()`, `setServerVolume(value)`| Gets and sets the global sound server volume (-30 to 8, CAVE2 Omicron default is -16).| /serverVol (value) | 
-`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 200)|  | 
+`getSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 200)|  | 
 -------------------------------------------------------------------------------
 ## `class SoundEnvironment`
 
@@ -55,7 +55,7 @@ Method(s)| Description| Associated OSC Messages
 `localtoWorldPosition(position)`| Convert a position from local tracker/speaker to virtual space space based on the listener's current orientation and position.| 
 `getVolumeScale()`, `setVolumeScale(volume)`| Gets and sets the normalized (0.0-1.0) volume scale multiplied to every sound instance associated with the environment.| /setVol (instanceID, volume)
 `isForceCacheOverwriteEnabled()`, `setForceCacheOverwrite(value)`| Gets and sets if loaded sounds should overwrite existing files on the sound server.| | 
-`setSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 200)|  | 
+`getSoundLoadWaitTime()`, `setSoundLoadWaitTime(value)`| Gets and sets the delay in milliseconds after each loadSoundFromFile() call (default: 200)|  | 
 -------------------------------------------------------------------------------
 ## `class Sound`
 
