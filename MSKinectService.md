@@ -21,37 +21,39 @@ Uses the Microsoft Kinect for Windows SDK to access joint and (eventually) speec
 
 #### Extra Data Fields
 
-The following extra data float array field numbering matches the OpenNIService skeleton IDs since there are more OpenNI joints than Kinect for Windows. Alternate names between Kinect SDK versions are noted. getExtraDataVector3() will return (0,0,0) if that joint does not apply for the current tracking system (OpenNI, Kinect for Windows (v1.x or v2.0)).
+The following table shows the ExtraData Vector3 index mapping to the current supported skeleton tracking systems (OpenNI and Kinect for Windows v1.x and v2.0). Index values not supported by the current service will return a Vector3(0,0,0).
 
-- `ExtraDataVector3 0`: HipCenter (Kinect v1.x) / SpineBase (Kinect v2.0)
-- `ExtraDataVector3 1`: Head
-- `ExtraDataVector3 2`: Neck (OpenNI and Kinect v2.0 only)
-- `ExtraDataVector3 3`: Torso (OpenNI only)
-- `ExtraDataVector3 4`: Waist (OpenNI only)
-- `ExtraDataVector3 5`: LeftCollar (OpenNI only)
-- `ExtraDataVector3 6`: ShoulderLeft
-- `ExtraDataVector3 7`: ElbowLeft
-- `ExtraDataVector3 8`: WristLeft
-- `ExtraDataVector3 9`: HandLeft
-- `ExtraDataVector3 10`: RightFingerTip (OpenNI and Kinect v2.0 only)
-- `ExtraDataVector3 11`: HipLeft
-- `ExtraDataVector3 12`: KneeLeft
-- `ExtraDataVector3 13`: AnkleLeft
-- `ExtraDataVector3 14`: FootLeft
-- `ExtraDataVector3 15`: RightCollar (OpenNI only)
-- `ExtraDataVector3 16`: ShoulderRight
-- `ExtraDataVector3 17`: ElbowRight
-- `ExtraDataVector3 18`: WristRight
-- `ExtraDataVector3 19`: HandRight
-- `ExtraDataVector3 20`: RightFingerTip (OpenNI and Kinect v2.0 only)
-- `ExtraDataVector3 21`: HipRight
-- `ExtraDataVector3 22`: KneeRight
-- `ExtraDataVector3 23`: AnkleRight
-- `ExtraDataVector3 24`: FootRight
-- `ExtraDataVector3 25`: Spine (Kinect v1.x) / SpineMid (Kinect v2.0)
-- `ExtraDataVector3 26`: ShoulderCenter (Kinect v1.x) / SpineShoulder (Kinect v2.0)
-- `ExtraDataVector3 27`: ThumbLeft (Kinect v2.0 only)
-- `ExtraDataVector3 28`: ThumbRight (Kinect v2.0 only)
+ExtraDataVector3 index | OpenNIService | MSKinectService (SDK v1.x) | MSKinect2Service (SDK v2.0)
+|---|---|---|---|
+0| ---|NUI_SKELETON_POSITION_HIP_CENTER|JointType_SpineBase|
+1|XN_SKEL_HEAD|NUI_SKELETON_POSITION_HEAD|JointType_Head|
+2|XN_SKEL_NECK|---|JointType_Neck|
+3|XN_SKEL_TORSO|---|---|
+4|XN_SKEL_WAIST|---|---|
+5|XN_SKEL_LEFT_COLLAR|---|---|
+6|XN_SKEL_LEFT_SHOULDER|NUI_SKELETON_POSITION_SHOULDER_LEFT|JointType_ShoulderLeft|
+7|XN_SKEL_LEFT_ELBOW|NUI_SKELETON_POSITION_ELBOW_LEFT|JointType_ElbowLeft|
+8|XN_SKEL_LEFT_WRIST|NUI_SKELETON_POSITION_WRIST_LEFT|JointType_WristLeft|
+9|XN_SKEL_LEFT_HAND|NUI_SKELETON_POSITION_HAND_LEFT|JointType_HandLeft|
+10|XN_SKEL_LEFT_FINGERTIP|---|JointType_HandTipLeft|
+11|XN_SKEL_LEFT_HIP|NUI_SKELETON_POSITION_HIP_LEFT|JointType_HipLeft|
+12|XN_SKEL_LEFT_KNEE|NUI_SKELETON_POSITION_KNEE_LEFT|JointType_KneeLeft|
+13|XN_SKEL_LEFT_ANKLE|NUI_SKELETON_POSITION_ANKLE_LEFT|JointType_AnkleLeft|
+14|XN_SKEL_LEFT_FOOT|NUI_SKELETON_POSITION_FOOT_LEFT|JointType_FootLeft|
+15|XN_SKEL_RIGHT_COLLAR|---|---|
+16|XN_SKEL_RIGHT_SHOULDER|NUI_SKELETON_POSITION_SHOULDER_RIGHT|JointType_ShoulderRight|
+17|XN_SKEL_RIGHT_ELBOW|NUI_SKELETON_POSITION_ELBOW_RIGHT|JointType_ElbowRight|
+18|XN_SKEL_RIGHT_WRIST|NUI_SKELETON_POSITION_WRIST_RIGHT|JointType_WristRight|
+19|XN_SKEL_RIGHT_HAND|NUI_SKELETON_POSITION_HAND_RIGHT|JointType_HandRight|
+20|XN_SKEL_RIGHT_FINGERTIP|---|JointType_HandTipRight|
+21|XN_SKEL_RIGHT_HIP|NUI_SKELETON_POSITION_HIP_RIGHT|JointType_HipRight|
+22|XN_SKEL_RIGHT_KNEE|NUI_SKELETON_POSITION_KNEE_RIGHT|JointType_KneeRight|
+23|XN_SKEL_RIGHT_ANKLE|NUI_SKELETON_POSITION_ANKLE_RIGHT|JointType_AnkleRight|
+24|XN_SKEL_RIGHT_FOOT|NUI_SKELETON_POSITION_FOOT_RIGHT|JointType_FootRight|
+25|---|NUI_SKELETON_POSITION_SPINE|JointType_SpineMid|
+26|---|NUI_SKELETON_POSITION_SHOULDER_CENTER|JointType_SpineShoulder|
+27|---|---|JointType_ThumbLeft|
+28|---|---|JointType_ThumbRight|
 
 ### Configuration parameters
 - `updateInterval (float)`: the delay time in seconds between polling for new data (default: 0.01)
