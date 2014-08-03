@@ -11,7 +11,9 @@ This service connects to a VRPN server and generates mocap events.
 - `updateInterval (float)`: the delay time in seconds between polling for new data (default: 0.01)
 - `serverIP (string)`: IP address of the VRPN server
 - `trackedObjects`: A list of VRPN objects to get data from:
-- Example
+- (**v3.0**) `userId` (unsigned int): An identifier of the user associated with this tracker. The same user may be associated with multiple markers (i.e. to track hands and glasses, or to merge input data from multiple input services).
+
+Example
 ```python
 VRPNService:
 {
