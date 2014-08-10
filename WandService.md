@@ -30,4 +30,4 @@ The pointer section contains the following entries:
 - `radius (float)` - The cylinder radius in meters.
 - `doorWidth (float)` - The width of the door opening, in degrees.
 - `xBias (float)` - Correction to computed x values, applied to normalized output.
-- `yOffset (float)` - Offset of position for 0 y values, in meters. Usually represents height of the bottom screen edge from the floor.
+- `minY (float)`, `maxY (float)` - Minimum and maximum Y position, unusally represented by bottom and top endges of display wrt floor or 0 Y reference of tracking system.
