@@ -26,4 +26,4 @@ The pointer section contains the following entries:
 - `xAxisId (int)`,`yAxisId (int)` - optional: the extra data field that will store the 2D pointer X and Y axes. Default values are 2 for the x axis and 3 for the Y axis, normally overlapping with the right thumb-stick data of a dual analog gamepad. 
 - `type (string)` - the mapper type. Supported are: 'cylindrical'.
 
-#### Additional options for `cylindrical` ray pointer mapper #### 
+#### Additional options for `cylindrical` ray pointer mapper ####
