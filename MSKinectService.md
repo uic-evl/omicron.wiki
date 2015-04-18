@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.0 - 21 July 2014</p>
+> **Last revision:** ver. 5.0 - 18 April 2015</p>
 
 Uses the Microsoft Kinect for Windows SDK to access joint and (eventually) speech recognition data. Kinect v2.0 support is currently in development and is not in the current public build.
 
@@ -17,7 +17,14 @@ Uses the Microsoft Kinect for Windows SDK to access joint and (eventually) speec
 - `type`: Update
 - `flags`: 0 (not used)
 - `position`: x, y, z of the skeleton's head
-- `orientation`: not used
+- `orientation`: Vector4 containing leftHandState in index 0 and rightHandState in index 1
+
+HandStates correspond to the Kinect SDK 2.0 HandStates which provides basic hand gestures:
+- `0`: Unknown
+- `1`: NotTracked
+- `2`: Open
+- `3`: Closed
+- `4`: Lasso (Pointing)
 
 #### Extra Data Fields
 
