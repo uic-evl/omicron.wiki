@@ -6,7 +6,7 @@ The coordinate system used by the sound API is the same as the tracker: origin o
 
 Currently the CAVE2 Audio Server accepts 48 kHz wav files. For sounds to correctly play in 3D space using the play() function, the sound file must only have a single audio track (mono). Stereo sound files using playStereo() can have two (stereo) audio tracks.
 
-<p align="middle"><img src="https://raw.github.com/febret/omicron/master/docs/CAVE2CoordinateSystem.png" width="500"/></p><p align="middle">
+<p align="middle"><img src="https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png" width="500"/></p><p align="middle">
 The CAVE2 Tracking/Speaker Coordinate System
 </p>
 
