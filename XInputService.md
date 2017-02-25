@@ -1,3 +1,5 @@
+> **Last revision:** ver. 5.0 - 19 November 2013</p>
+
 Uses the Microsoft XInput API to access game controllers. Supports Xbox 360 controllers using the USB Xbox360 Wireless Receiver for Windows and PlayStation 3 Sixaxis, Move, and Navigation Controllers via bluetooth and MotioninJoy (Using the Xbox 360 emulator).
 
 ### Generated events
@@ -19,7 +21,8 @@ The PS3 Navigation controller uses the left analog stick and left analog trigger
 - `ExtraDataFloat 1`: Left Analog Stick (-up, +down)
 - `ExtraDataFloat 2`: Right Analog Stick (-left, +right)
 - `ExtraDataFloat 3`: Right Analog Stick (-up, +down)
-- `ExtraDataFloat 4`: Analog Trigger (+left, -right)
+- `ExtraDataFloat 4`: Left Analog Trigger (0.0 to 1.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (0.0 to 1.0)
 
 #### PS3 Controller Specific Fields
 
@@ -31,10 +34,13 @@ The following button flags correspond to PS3 controller buttons. Some controller
 - `Button 5`: Left Shoulder Button (L1)
 - `Button 6`: Left Analog Stick Button (L3)
 - `Button 7`: Left Analog Trigger ( Value > 0.5 ) (L2)
-- `Special Button 1`: Not Currently Assigned
-- `Special Button 2`: Not Currently Assigned
+- `Button 8`: Right Shoulder Button (R1)
+- `Button 9`: Right Analog Stick Button (R3)
+- `Special Button 1`: Select
+- `Special Button 2`: Start
 - `Special Button 3`: Not Currently Assigned
-- `ExtraDataFloat 4`: Left Analog Trigger (L2) (+left, -right)
+- `ExtraDataFloat 4`: Left Analog Trigger (L2) (0.0 to 1.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (R2) (0.0 to 1.0)
 
 #### Xbox360 Controller Specific Fields
 
@@ -46,11 +52,13 @@ The following button flags correspond to Xbox360 controller buttons.
 - `Button 5`: Left Shoulder Button (LB)
 - `Button 6`: Left Thumb Button
 - `Button 7`: Left Analog Trigger ( Value > 0.5 ) (L2)
-- `Special Button 1`: Not Currently Assigned
-- `Special Button 2`: Not Currently Assigned
+- `Button 8`: Right Shoulder Button (RB)
+- `Button 9`: Right Thumb Button
+- `Special Button 1`: Back
+- `Special Button 2`: Start
 - `Special Button 3`: Not Currently Assigned
 - `ExtraDataFloat 4`: Left Analog Trigger (LT) (0.0 to 1.0)
-- `ExtraDataFloat 4`: Right Analog Trigger (RT) (-1.0 to 0.0)
+- `ExtraDataFloat 5`: Right Analog Trigger (RT) (0.0 to 1.0)
  
 ### Configuration parameters
 - `updateInterval (float)`: the delay time in seconds between polling for new data (default: 0.01)
