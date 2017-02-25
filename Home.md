@@ -15,4 +15,4 @@ Omicron is distributed as a source-only project. Users are responsible for creat
 ## Special Topics
 - [[Asset Cache Manager reference|AssetCache]]
 - [[OmicronAPI Java library for Processing|Processing]]
-- [[Omicron in Unity3D|Unity]]
+- [[Omicron in Unity3D|https://github.com/arthurnishimoto/module-omicron]]
