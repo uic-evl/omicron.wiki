@@ -1,11 +1,11 @@
 # Building omicron
 
-**Last revision:** 24 February 2017
+**Last revision:** 7 June 2017
 
 ## Operating system support
 
 This is the current supported status of omicron:
-- **Windows 10/8/7:** VS2013 and VS2015 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit builds not tested regularly.
+- **Windows 10/8/7:** VS2013, VS2015, and VS2017 32bit/64bit builds and is regularly tested. VS2008 32bit deprecated and may not work.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit should build but is tested less often (Ubuntu).
 - **OSX, Intel:** 64bit currently not supported (builds but fails to link), 32bit not supported
 
@@ -15,7 +15,7 @@ This section explains how to build omicron on Windows. The basic procedure and r
 ### Requirements
 
 - An Git client.
-- Visual Studio 2013 (Visual C++ 2012 Express edition works too, [Download it here](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express))
+- Visual Studio 2017 (Visual Studio Express Community 2017 works too, [Download it here](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express))
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
 - **if you use the Express Edition of Visual C++** and want to enable Optitrack camera support you will have to download the [Windows SDK](http://www.microsoft.com/en-us/download/details.aspx?id=3138) as well
 
