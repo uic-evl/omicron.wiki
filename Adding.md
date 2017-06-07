@@ -35,7 +35,7 @@ In this scenario, you want to integrate omicron directly inside your application
 ## Step 1: Create the directory structure
 
 - Create a new directory (say, `myapp-source`).
-- copy omicronSource/FindOmicron.cmake to myapp-source
+- copy omicronSource/CMakeModules/FindOmicron.cmake to myapp-source
 
 ## Step 2: Create the source and cmake file
 
