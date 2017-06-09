@@ -1,12 +1,17 @@
-> **Last revision:** ver. 2.0 - 13 May 2013
+> **Last revision:** ver. 2.0 - 9 June 2017
 
 if you want to use omicron-supported input devices in the easiest way possible, the following is the best solution:
 - You run the omicron input server executable (`oinputserver`) locally or on the machine where the input devices are physically attached
 - you add the `omicronConnector` header file to your c++ application
 ...and that's pretty much it. You won't need to add any dependencies to your original project, other than one single header file. This is by far the easiest solution, although it requires you to run the input server as a separate application you connect to.
+- this code is also available when building the omicron source code through CMake by enabling OMICRON_BUILD_EXAMPLES.
 
 The following is an example of code using omicronConnector:
 ```python
+	#include <connector/omicronConnectorClient.h>
+
+	using namespace omicronConnector;
+
 	class ConnectorListener: public IOmicronConnectorClientListener
 	{
 	public:
@@ -55,50 +60,79 @@ You should now be able to run cmake to configure and generate build files for yo
 
 The contents of your source file could be something like this:
 ```python
-	#include <omicron.h>
+#include <connector/omicronConnectorClient.h>
 
-	using namespace omicron;
+using namespace omicronConnector;
 
-	void onEvent(const Event& e)
+///////////////////////////////////////////////////////////////////////////////////////////////////
+class ConnectorListener : public IOmicronConnectorClientListener
+{
+public:
+	virtual void onEvent(const EventData& e)
 	{
-		// DO stuff with the event.
-	}
-
-	int main(int argc, char** argv)
-	{
-		// Add a default filesystem data sources (used to retrieve configuration files and other resources)
-		DataManager* dm = DataManager::getInstance();
-		dm->addSource(new FilesystemDataSource("./"));
-
-		// Load a configuration file for this application and setup the system manager.
-		// Read config file name from command line or use default one.
-		const char* cfgName = "eventlogger.cfg";
-		if(argc == 2) cfgName = argv[1];
-		Config* cfg = new Config(cfgName);
-
-		// Start running services and listening to events.
-		ServiceManager* sm = new ServiceManager();
-		sm->setupAndStart(cfg);
-
-		omsg("eventlogger start logging events...");
-		while(true)
+		if (e.type == EventData::Update)
 		{
-			// Poll services for new events.
-			sm->poll(); 
-
-			// Get available events
-			Event evts[OMICRON_MAX_EVENTS];
-			int av;
-			if(0 != (av = sm->getEvents(evts, ServiceManager::MaxEvents)))
-			{
-				for( int evtNum = 0; evtNum< av; evtNum++)
-				{
-					onEvent(evts[evtNum]);
+			if (e.serviceType == EventData::ServiceTypeMocap)  // Mocap (head I guess
+				fprintf(stderr, "MOCAP source %d type %d device %d type %d\n",
+					e.sourceId, e.type, e.deviceTag);
+			if (e.serviceType == EventData::ServiceTypeWand)  // Wand
+				fprintf(stderr, "Wand source %d type %d device %d type %d\n",
+					e.sourceId, e.type, e.deviceTag);
+			fprintf(stderr, "      pos(%6.3f  %6.3f  %6.3f)\n", e.posx, e.posy, e.posz);
+			fprintf(stderr, "      rot(%6.3f  %6.3f  %6.3f  %6.3f)\n", e.orx, e.ory, e.orz, e.orw);
+			fprintf(stderr, "      flag: %d\n", e.flags);
+			fprintf(stderr, "      extra type: %d\n", e.extraDataType);
+			fprintf(stderr, "      extra items: %d\n", e.extraDataItems);
+			fprintf(stderr, "      extra mask: %d\n", e.extraDataMask);
+			if (e.extraDataItems) {
+				if (e.extraDataType == EventData::ExtraDataFloatArray)
+				{ //array of floats
+					float *ptr = (float*)(e.extraData);
+					for (int k = 0;k<e.extraDataItems;k++)
+					{
+						fprintf(stderr, "      val %2d: [%6.3f]\n", k, ptr[k]);
+					}
+				}
+				else if (e.extraDataType == EventData::ExtraDataVector3Array)
+				{ //array of floats
+					float val[3];
+					//float *ptr = (float*)(e.extraData);
+					for (int k = 0; k < e.extraDataItems; k++)
+					{
+						e.getExtraDataVector3(k, val);
+						fprintf(stderr, "      val %2d: [%6.3f, %6.3f, %6.3f]\n", k, val[0], val[1], val[2]);
+					}
 				}
 			}
+			fprintf(stderr, "-----------\n");
 		}
-		delete cfg;
+		else if (e.type == EventData::Down) {
+			//fprintf(stderr, "EVENT down: %d\n", mButton(e.flags));
+		}
+		else if (e.type == EventData::Up)
+		{
+			fprintf(stderr, "EVENT up: %d\n", e.sourceId, e.type);
+			fprintf(stderr, "      flag: %d\n", e.flags);
+			fprintf(stderr, "      extra: %d\n", e.extraDataType);
+			fprintf(stderr, "      items: %d\n", e.extraDataItems);
+			fprintf(stderr, "      mask: %d\n", e.extraDataMask);
+			fprintf(stderr, "-----------\n");
+		}
 	}
+};
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+int main(int argc, char** argv)
+{
+	ConnectorListener listener;
+	OmicronConnectorClient client(&listener);
+	client.connect("127.0.0.1", 27000);
+
+	while (true)
+	{
+		client.poll();
+	}
+}
 ```
 
 
